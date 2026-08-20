@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="840" viewBox="0 0 1500 840" role="img" aria-labelledby="title desc">
+  <title id="title">Persistent Priority Queue architecture</title>
+  <desc id="desc">Client operations enter a persistent priority queue module containing a min heap, max heap, active entry dictionary and persistence layer. State is atomically saved to and loaded from a JSON file.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#eef2ff"/>
+    </linearGradient>
+    <linearGradient id="module" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4338ca"/>
+      <stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#0891b2"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="rose" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fb7185"/>
+      <stop offset="1" stop-color="#e11d48"/>
+    </linearGradient>
+    <linearGradient id="file" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#bfdbfe"/>
+      <stop offset="1" stop-color="#60a5fa"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.20"/>
+    </filter>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 z" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <rect width="1500" height="840" rx="32" fill="url(#bg)"/>
+  <text x="750" y="74" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" fill="#0f172a">Persistent Priority Queue — Architecture</text>
+  <text x="750" y="112" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#475569">Two heaps + active-entry dictionary + atomic JSON persistence</text>
+
+  <!-- Client block -->
+  <g filter="url(#shadow)">
+    <polygon points="85,292 275,292 315,262 125,262" fill="#dbeafe"/>
+    <polygon points="275,292 315,262 315,498 275,530" fill="#93c5fd"/>
+    <rect x="85" y="292" width="190" height="238" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+  </g>
+  <text x="180" y="345" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#1e3a8a">Caller / Client</text>
+  <text x="180" y="392" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#334155">insert</text>
+  <text x="180" y="423" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#334155">extract_min / max</text>
+  <text x="180" y="454" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#334155">peek • update • delete</text>
+  <text x="180" y="485" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#334155">is_empty</text>
+
+  <!-- Main module 3D shell -->
+  <g filter="url(#shadow)">
+    <polygon points="475,196 992,196 1040,160 523,160" fill="#8b5cf6"/>
+    <polygon points="992,196 1040,160 1040,637 992,677" fill="#4c1d95"/>
+    <rect x="475" y="196" width="517" height="481" rx="18" fill="url(#module)"/>
+  </g>
+  <text x="734" y="247" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="white">PersistentPriorityQueue</text>
+  <text x="734" y="279" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#ddd6fe">module.py</text>
+
+  <!-- Inner blocks -->
+  <g filter="url(#shadow)">
+    <rect x="545" y="320" width="380" height="68" rx="12" fill="url(#green)"/>
+    <rect x="545" y="404" width="380" height="68" rx="12" fill="url(#cyan)"/>
+    <rect x="545" y="488" width="380" height="68" rx="12" fill="url(#amber)"/>
+    <rect x="545" y="572" width="380" height="68" rx="12" fill="url(#rose)"/>
+  </g>
+  <text x="735" y="349" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="white">Min Heap</text>
+  <text x="735" y="374" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#ecfdf5">peek min • extract_min</text>
+  <text x="735" y="433" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="white">Max Heap</text>
+  <text x="735" y="458" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#ecfeff">peek max • extract_max</text>
+  <text x="735" y="517" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="white">Active Entries Dictionary</text>
+  <text x="735" y="542" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#fffbeb">item_id → value, priority, version, sequence</text>
+  <text x="735" y="601" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="white">Persistence Layer</text>
+  <text x="735" y="626" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#fff1f2">load state • atomic temp-file save • os.replace</text>
+
+  <!-- Storage block -->
+  <g filter="url(#shadow)">
+    <polygon points="1190,300 1360,300 1400,270 1230,270" fill="#93c5fd"/>
+    <polygon points="1360,300 1400,270 1400,500 1360,535" fill="#2563eb"/>
+    <rect x="1190" y="300" width="170" height="235" rx="12" fill="url(#file)"/>
+  </g>
+  <text x="1275" y="356" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" fill="#0f172a">JSON File</text>
+  <text x="1275" y="392" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#1e3a8a">Persistent active state</text>
+  <rect x="1232" y="426" width="86" height="64" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="1275" y="466" text-anchor="middle" font-family="monospace" font-size="23" font-weight="700" fill="#1d4ed8">{ ... }</text>
+
+  <!-- Arrows -->
+  <line x1="330" y1="365" x2="450" y2="365" stroke="#475569" stroke-width="5" marker-end="url(#arrow)"/>
+  <text x="390" y="343" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#475569">operations</text>
+  <line x1="450" y1="445" x2="330" y2="445" stroke="#475569" stroke-width="5" marker-end="url(#arrow)"/>
+  <text x="390" y="476" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#475569">result / status</text>
+
+  <line x1="1065" y1="367" x2="1165" y2="367" stroke="#475569" stroke-width="5" marker-end="url(#arrow)"/>
+  <text x="1115" y="343" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#475569">save</text>
+  <line x1="1165" y1="457" x2="1065" y2="457" stroke="#475569" stroke-width="5" marker-end="url(#arrow)"/>
+  <text x="1115" y="489" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#475569">load on startup</text>
+
+  <!-- Footer flow -->
+  <rect x="205" y="738" width="1090" height="62" rx="18" fill="white" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="750" y="765" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#0f172a">Update strategy: lazy invalidation</text>
+  <text x="750" y="790" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#475569">A priority change increments the item version and pushes fresh heap nodes; stale nodes are discarded when they reach a heap top.</text>
+</svg>

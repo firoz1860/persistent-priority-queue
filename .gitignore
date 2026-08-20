@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+demo_queue.json
+queue.json
+priority_queue.json
+*.tmp
+.DS_Store
